@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt Genesis · Orbitalaufklärung</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030a13;color:#eefaff;font:16px/1.5 system-ui}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header,footer{display:flex;justify-content:space-between;margin:0 6vw;padding:24px 0;color:#9eb8ce}
+header{border-bottom:1px solid #ffffff25}
+footer{border-top:1px solid #ffffff25}
+header,footer,small,button,output{font:12px/1.6 monospace;letter-spacing:.13em;text-transform:uppercase}
+main{min-height:calc(100svh - 140px);padding:8vh 8vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+small,output,b{color:#71efdb}
+h1{font:300 clamp(38px,8vw,130px)/1 system-ui;letter-spacing:.08em;margin:12px 0 24px}
+p{max-width:390px;color:#c0d3de;min-height:3em}
+button{color:#9df6e9;background:#071e2b;border:1px solid #42737a;padding:14px 20px;cursor:pointer;margin:8px 4px 8px 0}
+button:hover,button[aria-pressed=true],#start{background:#83f4db;color:#03202a}
+#start:hover{background:white}
+output{display:block;margin-bottom:16px}
+@media(max-width:750px){main{padding:28vh 6vw 5vh;background:linear-gradient(transparent,#030a13ee 45%)}header,footer,small,output,button{font-size:10px}button{padding:10px}}
+</style>
+<canvas aria-hidden="true"></canvas>
+<header><b>◈ &nbsp; Arche 01</b><span>Nereid &nbsp; / &nbsp; Orbit</span></header>
+<main>
+<small>Kolonisationsprogramm &nbsp; / &nbsp; 01</small>
+<h1>GENESIS</h1>
+<output>KI-Kern initialisiert</output>
+<div id="choices" hidden></div>
+<p aria-live="polite">Primäre Direktive<br>Sichere die Zukunft der Menschheit.</p>
+<button id="start">Sensoren aktivieren &nbsp; →</button>
+</main>
+<footer><span>Prototyp 0.1</span><span>↓ &nbsp; Signalweg zur Erde · 47,3 Jahre</span></footer>
+<script>
+// Eine beleuchtete Kugel mit mehreren Schichten sinusförmiger Reliefstrukturen.
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+function draw(){
+ const w=canvas.width=innerWidth,h=canvas.height=innerHeight
+ for(let i=0;i<900;i++){
+  ctx.fillStyle='rgba(200,232,255,'+Math.random()*.7+')'
+  ctx.fillRect(Math.random()*w,Math.random()*h,1,1)
+ }
+ const r=Math.round(w<751?w*.39:Math.min(w*.33,h*.44))
+ const cx=Math.round(w*(w<751?.65:.82)),cy=Math.round(w<751?160:h*.52)
+ const halo=ctx.createRadialGradient(cx,cy,r*.9,cx,cy,r*1.25)
+ halo.addColorStop(0,'#50cfff');halo.addColorStop(.31,'#11709a66');halo.addColorStop(1,'#05244400')
+ ctx.fillStyle=halo;ctx.fillRect(0,0,w,h)
+ const img=ctx.getImageData(cx-r,cy-r,2*r,2*r)
+ for(let j=0;j<2*r;j++)for(let i=0;i<2*r;i++){
+  const x=i/r-1,y=j/r-1,z=Math.sqrt(1-x*x-y*y)
+  if(!z)continue
+  let a=x*6+z*4,b=y*8-x*3,t=0
+  for(let k=1;k<=7;k++){
+   t+=Math.sin(a+Math.cos(b))*Math.sin(b)/k
+   a=a*2.13+t;b=b*2.07-t
+  }
+  const light=Math.max(0,-.65*x-.72*y-.19*z)
+  const rim=190*(1-z)**5*(light+.08)
+  const v=light*(.72+.24*t+Math.random()*.06)
+  const rgb=y<-.78+t*.07?[215,237,250]:t>.1?[162,142,124]:[36,103,133]
+  img.data.set([5+v*rgb[0]+rim*.55,12+v*rgb[1]+rim,23+v*rgb[2]+rim*1.4,255],4*(j*2*r+i))
+ }
+ ctx.putImageData(img,cx-r,cy-r)
+}
+draw()
+window.addEventListener('resize',draw)
+const sites=[
+ ['Eisbecken','Wassereis in 2 m Tiefe. Gute Reserven für eine menschliche Kolonie. Die langen Nächte erfordern Energiespeicher.'],
+ ['Hochland','16 Stunden Sonne pro Rotation. Ideal für Solaranlagen. Wasser müsste aus dem Tiefland kommen.'],
+ ['Krater','Starke Eisensignatur. Kurze Wege für die Maschinenproduktion. Die steilen Ränder erschweren den Transport.']
+]
+const start=document.querySelector('#start'),choices=document.querySelector('#choices')
+const statusLine=document.querySelector('output')
+function inspect(index){
+ document.querySelector('p').textContent=sites[index][1]
+ Array.from(choices.children).forEach((el,i)=>el.setAttribute('aria-pressed',i===index))
+}
+sites.forEach(([name],i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=name;btn.onclick=()=>inspect(i);choices.append(btn)
+})
+start.onclick=()=>{
+ start.disabled=true
+ statusLine.textContent='Orbitaldaten werden ausgewertet …'
+ setTimeout(()=>{
+  statusLine.textContent='03 Landezonen · Standort prüfen'
+  choices.hidden=false;inspect(0);choices.firstChild.focus()
+  start.hidden=true
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:750)
+}
+</script>
+</html>
