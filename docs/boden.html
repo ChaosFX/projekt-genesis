@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis · Bodenmission</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:white;background:#091622;font:15px system-ui}
+canvas{display:block;touch-action:none;cursor:crosshair}
+header,footer{position:fixed;left:0;right:0;padding:16px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#051420ed;border-block:1px solid #78e7df50;pointer-events:none}
+header{top:0}footer{bottom:0}
+small,button,a{font: bold 12px monospace;letter-spacing:.1em;color:#83f8de;text-transform:uppercase}
+a,button{pointer-events:auto}
+button{border:1px solid #79e7da88;padding:12px;background:#112c37;cursor:pointer}
+button:hover,#action{background:#83f8de;color:#071924}
+h1{font-size:20px;margin:3px 0;font-weight:500}
+#task{margin-top:5px;color:#c5dbe6}
+#stats{font:14px monospace;color:#ffd190}
+@media(max-width:660px){header,footer{padding:10px;gap:6px;flex-wrap:wrap;font-size:13px}h1{font-size:16px}button{padding:9px}#stats{width:100%}}
+</style>
+<canvas aria-label="Geländekarte"></canvas>
+<header><div><small>◈ Genesis / HX01</small><h1></h1></div><a href="index.html">Orbit ↗</a><button id="pause">Pause</button></header>
+<footer><div><small id="phase"></small><div id="task" aria-live="polite"></div></div><div id="stats"></div><button hidden id="action"></button></footer>
+<script src="boden.js"></script>
+</html>

@@ -2,7 +2,7 @@
 
 > Sichere die Zukunft der Menschheit und bewahre ihr Wissen.
 
-**Stand des Spiels:** Version 0.1 zeigt einen mathematisch gezeichneten Planeten und drei auswählbare Standortberichte (Eisbecken, Hochland, Krater). Messwerte und Orte sind Beispiele. Es gibt noch keine Landung, Kampagnensimulation oder Speicherung. Die folgenden Abschnitte halten den Entwurf fest.
+**Stand des Spiels:** 0.2 verbindet drei Orbitalberichte mit einer kurzen Bodenmission. Proben, Solarkern, Stationsbau und CU-Ausbau testen den Wechsel der Steuerung. Keine Kampagne oder Speicherung. Die Zahlen sind Testwerte.
 
 ## 1. Leitidee und aktueller Erzählrahmen
 
@@ -61,7 +61,7 @@ Kombinierbare Genesis-Protokolle (Arbeitstitel): Biogenesis, Mechanica, Cognitio
 
 **Gestaltungsidee (offen).** Eine Akzentfarbe und ein Missionszeichen könnten nach der Entfaltung am stationären Kern erkennbar bleiben. Als spielerische Option wäre ein Zusatzmodul denkbar, etwa ein größerer Akku oder ein besserer Scanner. Die Grundausstattung sollte in jeder Variante die erste Energieversorgung ermöglichen.
 
-**Neuer Entwurf für den ersten Übergang.** Die bisher durchgehend rundenbasierte Planung weicht einem Versuch mit direkter Steuerung. Die erste Energieversorgung soll der Spieler vor Ort erleben. Nach der Landung steuert er die Drohne mit dem KI-Kern in Echtzeit, erkundet die Umgebung und sammelt Grundstoffe für die erste Energiequelle. Sobald diese läuft, entfaltet sich die Drohne am gewählten Standort. Die Kamera zoomt ohne Schnitt heraus. Ein Raster legt sich über dasselbe Gelände. Hier beginnt Runde eins.
+**Neuer Entwurf für den ersten Übergang.** Die bisher durchgehend rundenbasierte Planung weicht einem Versuch mit direkter Steuerung. Die erste Energieversorgung soll der Spieler vor Ort erleben. Nach der Landung steuert er die Drohne mit dem KI-Kern in Echtzeit, erkundet die Umgebung und sammelt Grundstoffe für die erste Energiequelle. Sobald diese läuft, entfaltet sich die Drohne am gewählten Standort. Die Kamera zoomt ohne Schnitt heraus. Zunächst übernehmen zwei Baudrohnen Aufträge in pausierbarer Echtzeit. Erst bei stabiler Versorgung beginnt die Rundenplanung. Diese Zwischenphase lässt den Spieler Delegation direkt erleben. Die schräge Kamera (B) folgt dem Hexapoden. Eine Verfolgerkamera (C) bleibt eine spätere Vergleichsidee.
 
 **Experiment:** Eine laut Ferndaten sonnige Ebene liegt inzwischen unter Staub. Auf dem Grat gibt es Licht, im Tal liegen Rohstoffe. Die Wahl des Standorts bestimmt den ersten Transportweg. Die erste Runde greift genau diese Entscheidung auf. Die Welt muss auch bei unzutreffender Prognose einen erreichbaren Start ermöglichen. Für kurze Sitzungen Echtzeit pausierbar machen und den Zustand beim Wechsel bewahren.
 

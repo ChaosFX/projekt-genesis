@@ -29,9 +29,10 @@ output{display:block;margin-bottom:16px}
 <output>KI-Kern initialisiert</output>
 <div id="choices" hidden></div>
 <p aria-live="polite">Primäre Direktive<br>Sichere die Zukunft der Menschheit.</p>
+<button hidden id="land">Landung einleiten →</button>
 <button id="start">Sensoren aktivieren &nbsp; →</button>
 </main>
-<footer><span>Prototyp 0.1</span><span>↓ &nbsp; Signalweg zur Erde · 47,3 Jahre</span></footer>
+<footer><span>Prototyp 0.2</span><span>↓ &nbsp; Signalweg zur Erde · 47,3 Jahre</span></footer>
 <script>
 // Eine beleuchtete Kugel mit mehreren Schichten sinusförmiger Reliefstrukturen.
 const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
@@ -73,6 +74,7 @@ const sites=[
 const start=document.querySelector('#start'),choices=document.querySelector('#choices')
 const statusLine=document.querySelector('output')
 function inspect(index){
+ document.querySelector("#land").onclick=()=>location.href="boden.html?zone="+index
  document.querySelector('p').textContent=sites[index][1]
  Array.from(choices.children).forEach((el,i)=>el.setAttribute('aria-pressed',i===index))
 }
@@ -85,7 +87,7 @@ start.onclick=()=>{
  statusLine.textContent='Orbitaldaten werden ausgewertet …'
  setTimeout(()=>{
   statusLine.textContent='03 Landezonen · Standort prüfen'
-  choices.hidden=false;inspect(0);choices.firstChild.focus()
+  document.querySelector("#land").hidden=false;choices.hidden=false;inspect(0);choices.firstChild.focus()
   start.hidden=true
  },matchMedia('(prefers-reduced-motion: reduce)').matches?0:750)
 }

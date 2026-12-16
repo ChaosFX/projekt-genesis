@@ -3,7 +3,7 @@ Sci-Fi-Browserspiel mit Echtzeit-Erkundung und rundenbasierter 4X-Strategie im E
 
 ## Erster Kontakt
 
-Öffne [docs/index.html](docs/index.html) aus einer lokalen Kopie im Browser. Wähle „Sensoren aktivieren“, um drei mögliche Landezonen zu untersuchen. Dies ist ein Oberflächenprototyp ohne Kampagne oder gespeicherte Entscheidungen.
+Öffne docs/index.html im Browser. Sensoren aktivieren, Zone wählen und landen. In Version 0.2 steuerst du den Hexapoden mit WASD, Pfeiltasten oder per Klick auf Boden und Fundorte. Sammle drei Proben und entfalte den Kern. Tippe im Echtzeitmodus die Fundorte für die zwei Baudrohnen an. Wechsle dann in die Rundenplanung und erreiche 8 CU. Escape pausiert. Die Rückkehr zum Orbit setzt die Mission zurück. Kein Spielstand.
 
 [Spielkonzept und Entscheidungen](design/GENESIS.md) · [Lernjournal](design/LEARNING.md)
 

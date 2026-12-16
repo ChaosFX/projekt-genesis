@@ -17,3 +17,7 @@ Instrumentelle Konvergenz ist die Hypothese, dass verschiedene Ziele ähnliche Z
 ## Eine Welt, zwei Steuerungen
 
 Die Simulation speichert Positionen in Weltkoordinaten. Die Kamera rechnet diese für die Anzeige in Bildschirmpositionen um. Beim Herauszoomen bleiben die Weltkoordinaten gleich. Eine getrennte Funktion ordnet jedem Fundort eine Rasterzelle zu. Testfrage für den Prototyp: Liegt das erste Erz nach dem Wechsel noch auf derselben Seite des Grats und ist die bereits entnommene Menge abgezogen?
+
+## Zeitmodelle in Version 0.2
+
+In docs/boden.js verwendet move die vergangene Zeit dt, damit die Bewegung bei unterschiedlichen Bildraten ähnlich schnell bleibt. Im zweiten Abschnitt wählt der Spieler Ziele für selbstfahrende Einheiten. Im dritten Abschnitt ändern erst die Aktionen Ausbau und Kühlen die Rundenzahl. Die Kamera verwendet weiter dieselben Koordinaten.
