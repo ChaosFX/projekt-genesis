@@ -1,5 +1,5 @@
 # projekt-genesis
-Rundenbasiertes Sci-Fi-4X-Browserspiel aus Sicht einer Kolonisations-KI
+Sci-Fi-Browserspiel mit Echtzeit-Erkundung und rundenbasierter 4X-Strategie im Entwurf aus Sicht einer Kolonisations-KI
 
 ## Erster Kontakt
 

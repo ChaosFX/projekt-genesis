@@ -13,3 +13,7 @@ Codex kann im Cloud-Arbeitsbereich und über die CLI im lokalen Projekt Dateien 
 Mehr CU ermöglichen mehr Berechnungen. Ob ein Modell besser entscheidet, hängt auch von seinen Daten, seiner Architektur und der Bewertung seiner Prognosen ab. Vergleiche bei einem Scan die Vorhersage mit der späteren Beobachtung.
 
 Instrumentelle Konvergenz ist die Hypothese, dass verschiedene Ziele ähnliche Zwischenziele wie Ressourcenbeschaffung nahelegen können. Im Spiel kann das Streben nach Rechenleistung mit dem Schutz der Bevölkerung kollidieren. Das ist eine entworfene Spielregel und kein Nachweis eigener Motive heutiger Sprachmodelle.
+
+## Eine Welt, zwei Steuerungen
+
+Die Simulation speichert Positionen in Weltkoordinaten. Die Kamera rechnet diese für die Anzeige in Bildschirmpositionen um. Beim Herauszoomen bleiben die Weltkoordinaten gleich. Eine getrennte Funktion ordnet jedem Fundort eine Rasterzelle zu. Testfrage für den Prototyp: Liegt das erste Erz nach dem Wechsel noch auf derselben Seite des Grats und ist die bereits entnommene Menge abgezogen?
